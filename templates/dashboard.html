@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket triage</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f5f6f8; color: #1e2430; }
+    header { padding: 18px 28px; background: #1e2430; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #c9d3e6; margin-left: 16px; }
+    main { padding: 20px 28px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: #fff; border-radius: 10px; padding: 14px 16px; border: 1px solid #e3e6eb; }
+    .card b { display: block; font-size: 1.6rem; }
+    .card small { color: #67707f; }
+    .card ul { margin: 6px 0 0; padding-left: 18px; font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e3e6eb; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #edf0f3; text-align: left; font-size: .9rem; vertical-align: top; }
+    th { background: #f0f2f5; font-weight: 600; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .8rem; background: #eceff3; }
+    .urgent { background: #fde2e1; color: #a32019; }
+    .high { background: #ffeccc; color: #8a5300; }
+    .low { background: #e6f4ea; color: #24663b; }
+    .angry, .frustrated { color: #a32019; }
+    .muted { color: #67707f; font-size: .82rem; }
+    details summary { cursor: pointer; color: #3558a8; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Ticket triage</strong>
+    <nav>
+      <a href="/">All tickets</a>
+      <a href="/?escalated=1">Escalated only</a>
+    </nav>
+  </header>
+  <main>
+    <section class="cards">
+      <div class="card"><small>Last 24 hours</small><b>{{ summary.total }}</b>tickets</div>
+      <div class="card"><small>Escalated to Slack</small><b>{{ summary.escalated }}</b>tickets</div>
+      <div class="card"><small>By category</small>
+        <ul>{% for k, v in summary.by_category.items() %}<li>{{ k }}: {{ v }}</li>{% endfor %}</ul>
+      </div>
+      <div class="card"><small>By urgency</small>
+        <ul>{% for k, v in summary.by_urgency.items() %}<li>{{ k }}: {{ v }}</li>{% endfor %}</ul>
+      </div>
+    </section>
+
+    {% if not tickets %}
+      <p>No tickets yet. Run <code>python send_samples.py</code> to post the sample tickets.</p>
+    {% else %}
+    <table>
+      <thead>
+        <tr><th>#</th><th>Account</th><th>Ticket</th><th>Category</th><th>Urgency</th><th>Effort</th><th>Sentiment</th><th>Slack</th></tr>
+      </thead>
+      <tbody>
+      {% for t in tickets %}
+        <tr>
+          <td>{{ t.external_id }}</td>
+          <td>{{ t.organization or '—' }}<div class="muted">{{ t.tier }}</div></td>
+          <td>
+            <strong>{{ t.subject }}</strong>
+            {% if t.summary != t.subject %}<div class="muted">{{ t.summary }}</div>{% endif %}
+            {% if t.suggested_reply %}<details><summary>Suggested reply</summary><p>{{ t.suggested_reply }}</p></details>{% endif %}
+          </td>
+          <td>{{ t.category }}</td>
+          <td><span class="chip {{ t.urgency }}">{{ t.urgency }}</span></td>
+          <td>{{ t.effort_score }}/5</td>
+          <td class="{{ t.sentiment }}">{{ t.sentiment }}</td>
+          <td>{{ t.slack_status }}<div class="muted">by {{ t.classified_by }}</div></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </main>
+</body>
+</html>
