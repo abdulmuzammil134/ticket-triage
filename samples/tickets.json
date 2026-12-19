@@ -1,0 +1,74 @@
+[
+  {
+    "ticket": {
+      "id": 4101,
+      "subject": "Month-end report export failing for the whole team",
+      "description": "Since this morning every export to Excel fails with a 500 error. It's month end and our controllers need these reports today for the close. Please treat this as urgent.",
+      "requester": {"name": "Priya N.", "email": "priya@northwind-demo.test"},
+      "organization": {"name": "Northwind Traders (demo)", "tier": "Enterprise"}
+    }
+  },
+  {
+    "ticket": {
+      "id": 4102,
+      "subject": "Still can't log in - third time asking",
+      "description": "This is the third time I'm writing about this. I reset my password twice and SSO still sends me back to the login page. I've been waiting four days for a response. This is ridiculous.",
+      "requester": {"name": "Daniel K.", "email": "daniel@fabrikam-demo.test"},
+      "organization": {"name": "Fabrikam (demo)", "tier": "Growth"}
+    }
+  },
+  {
+    "ticket": {
+      "id": 4103,
+      "subject": "How do I schedule a report to email weekly?",
+      "description": "Hi team, how do I set a dashboard to email to my manager every Monday? Thanks!",
+      "requester": {"name": "Meera S.", "email": "meera@contoso-demo.test"},
+      "organization": {"name": "Contoso (demo)", "tier": "Growth"}
+    }
+  },
+  {
+    "ticket": {
+      "id": 4104,
+      "subject": "Charged twice on this month's invoice",
+      "description": "Our card was charged twice for December. Can you refund the duplicate payment and send a corrected invoice?",
+      "requester": {"name": "Tom W.", "email": "tom@adatum-demo.test"},
+      "organization": {"name": "Adatum (demo)", "tier": "Starter"}
+    }
+  },
+  {
+    "ticket": {
+      "id": 4105,
+      "subject": "We will not renew in March",
+      "description": "Letting you know we plan to cancel when our contract ends in March. The tool is fine but adoption across our regional teams never took off and we're switching to the module in our ERP.",
+      "requester": {"name": "Grace L.", "email": "grace@litware-demo.test"},
+      "organization": {"name": "Litware (demo)", "tier": "Enterprise"}
+    }
+  },
+  {
+    "ticket": {
+      "id": 4106,
+      "subject": "Suggestion: dark mode",
+      "description": "Would be great to have a dark mode for the dashboards. Love the product otherwise, thank you.",
+      "requester": {"name": "Arjun P.", "email": "arjun@tailspin-demo.test"},
+      "organization": {"name": "Tailspin (demo)", "tier": "Starter"}
+    }
+  },
+  {
+    "ticket": {
+      "id": 4107,
+      "subject": "Need access for new analyst",
+      "description": "Can you give our new analyst permission to view the finance workspace? She starts Monday.",
+      "requester": {"name": "Omar H.", "email": "omar@northwind-demo.test"},
+      "organization": {"name": "Northwind Traders (demo)", "tier": "Enterprise"}
+    }
+  },
+  {
+    "ticket": {
+      "id": 4108,
+      "subject": "Following up again on the sync error",
+      "description": "Following up on my ticket from last week. The nightly sync still fails and the numbers in yesterday's dashboard are wrong. I already sent the logs twice.",
+      "requester": {"name": "Lena B.", "email": "lena@woodgrove-demo.test"},
+      "organization": {"name": "Woodgrove (demo)", "tier": "Growth"}
+    }
+  }
+]
